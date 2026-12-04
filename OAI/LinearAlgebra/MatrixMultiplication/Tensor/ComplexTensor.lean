@@ -294,7 +294,9 @@ theorem BorderRankAtMost.product {U V W : Type*}
   have hclosed : IsClosed {T' : Tensor ℂ X Y Z |
       BorderRankAtMost (Tensor.product T' S) (r * s)} :=
     isClosed_closure.preimage (continuous_product_left S)
-  exact closure_minimal hexact hclosed hT
+  have hsubset' : {T' : Tensor ℂ X Y Z | RankAtMost T' r} ⊆
+      {T' | BorderRankAtMost (Tensor.product T' S) (r * s)} := fun T' hT' => hexact T' hT'
+  exact closure_minimal hsubset' hclosed hT
 
 theorem BorderRankAtMost.of_degeneration [Fintype X] [Fintype Y] [Fintype Z]
     [Fintype X'] [Fintype Y'] [Fintype Z']

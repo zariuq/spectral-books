@@ -349,9 +349,10 @@ lemma poissonRandomMeasureLaw_lintegral_pos_of_infinite {S : Type*} [MeasurableS
 lemma stablePoisson_total_positive {b : ℝ} (hb : 0 < b) :
     ∀ᵐ η ∂poissonRandomMeasureLaw (stableLogIntensity b),
       0 < ∫⁻ x, ENNReal.ofReal (Real.exp x) ∂η :=
-  poissonRandomMeasureLaw_lintegral_pos_of_infinite _ (stableLogIntensity_univ hb)
-    Real.measurable_exp Real.exp_pos
+  poissonRandomMeasureLaw_lintegral_pos_of_infinite (stableLogIntensity b) (stableLogIntensity_univ hb)
+    (f := Real.exp) Real.measurable_exp Real.exp_pos
 
+set_option maxHeartbeats 1000000 in
 lemma standardGaussian_density_deriv (x : ℝ) :
     HasDerivAt (gaussianPDFReal 0 1) (-x * gaussianPDFReal 0 1 x) x := by
   have hd := (((hasDerivAt_id x).pow 2).neg.div_const 2).exp.const_mul

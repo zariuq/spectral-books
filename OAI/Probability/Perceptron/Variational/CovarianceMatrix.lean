@@ -56,7 +56,8 @@ lemma gaussianCovariance_integral_continuous {ι : Type*} [Fintype ι] [Decidabl
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
     Continuous (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
       ∫ x, f x ∂multivariateGaussian p.1 p.2.val) :=
-  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp gaussianCovarianceLaw_continuous
+  ((ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp
+    gaussianCovarianceLaw_continuous).congr fun _ => rfl
 
 lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq ι]
     {m : ℕ → EuclideanSpace ℝ ι} {m₀ : EuclideanSpace ℝ ι}
@@ -65,7 +66,8 @@ lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
     Tendsto (fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val) atTop
       (𝓝 (∫ x, f x ∂multivariateGaussian m₀ C₀.val)) :=
-  (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
+  by simpa only [Function.comp_def] using
+    ((gaussianCovariance_integral_continuous f).tendsto (m₀, C₀)).comp (hm.prodMk_nhds hC)
 
 section GaussianRows
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -156,7 +158,8 @@ def gaussianCovarianceKernel {ι : Type*} [Fintype ι] [DecidableEq ι]
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) : CovarianceMatrix ι →ᵇ ℝ :=
   BoundedContinuousFunction.mkOfBound
     ⟨fun C => ∫ z, f z ∂multivariateGaussian 0 C.val,
-      (gaussianCovariance_integral_continuous f).comp (continuous_const.prodMk continuous_id)⟩
+      ((gaussianCovariance_integral_continuous f).comp (continuous_const.prodMk continuous_id)).congr
+        fun _ => rfl⟩
     (2*‖f‖) (by
       intro C D
       calc

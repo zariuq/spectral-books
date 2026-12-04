@@ -51,14 +51,16 @@ include hmono in
 monotone multiplicative evaluation on positive integer diagonals. -/
 theorem spectral_natCast_eq_rpow (n : ℕ) (hn : 0 < n) :
     v (n : A) = (n : ℝ≥0) ^ logb 2 (v (2 : A)) := by
-  apply NNReal.eq
-  rw [NNReal.coe_rpow, NNReal.coe_natCast]
   have hv : 0 < (v (n : A) : ℝ) := by
     exact_mod_cast zero_lt_one.trans_le (spectral_natCast_one_le v hmono n hn)
-  apply (Real.strictMonoOn_logb (by norm_num : (1 : ℝ) < 2)).injOn
-      (show 0 < (v (n : A) : ℝ) from hv) (Real.rpow_pos_of_pos (by exact_mod_cast hn : 0 < (n : ℝ)) _)
-  rw [Real.logb_rpow_eq_mul_logb_of_pos (by positivity)]
-  exact spectral_natCast_logb v hmono n hn
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  apply NNReal.coe_injective
+  show ((v (n : A) : ℝ≥0) : ℝ) = (((n : ℝ≥0) ^ logb 2 (v (2 : A)) : ℝ≥0) : ℝ)
+  rw [NNReal.coe_rpow, NNReal.coe_natCast]
+  calc (v (n : A) : ℝ) = 2 ^ logb 2 (v (n : A)) := (Real.rpow_logb (by norm_num) (by norm_num) hv).symm
+    _ = 2 ^ (logb 2 n * logb 2 (v (2 : A))) := by rw [spectral_natCast_logb v hmono n hn, mul_comm]
+    _ = (2 ^ logb 2 (n : ℝ)) ^ logb 2 (v (2 : A)) := by rw [Real.rpow_mul (by norm_num)]
+    _ = (n : ℝ) ^ logb 2 (v (2 : A)) := by rw [Real.rpow_logb (by norm_num) (by norm_num) hn']
 
 end SpectralBooks
 end LinearAlgebra

@@ -331,7 +331,7 @@ lemma heatTilt_heatGenerator (g : Jet3) (s d : ℝ≥0) :
   ext x
   have hf : (g.exp d).d2 = (d : ℝ) • (expBCF d g.f*(g.d2+(d : ℝ) • g.d1^2)) := by
     ext z
-    simp only [Jet3.exp,BoundedContinuousFunction.coe_smul,BoundedContinuousFunction.coe_add,
+    simp only [Jet3.exp,BoundedContinuousFunction.coe_smul, Pi.smul_apply,BoundedContinuousFunction.coe_add,
       BoundedContinuousFunction.coe_mul,BoundedContinuousFunction.coe_pow,
       Pi.add_apply,Pi.mul_apply,Pi.pow_apply,smul_eq_mul]
     ring
@@ -423,7 +423,10 @@ lemma heatTiltBCF_hasDerivAt (s d : ℝ≥0) (f f' h h' : ℝ →ᵇ ℝ)
     (gaussianAverage_hasDerivAt s A A' hA x) (gaussianAverage_exp_pos s d f x).ne'
   change HasDerivAt (fun y => gaussianAverage s (A*h) y / gaussianAverage s A y) _ x
   apply he.congr_deriv
-  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by ext y; dsimp [A']; ring
+  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by
+    ext y
+    simp only [A', FunLike.coe_mul, FunLike.coe_smul, Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
+    ring
   rw [gaussianAverage_add,hmul,gaussianAverage_smul]
   symm
   change (gaussianAverage s (A*h') x/gaussianAverage s A x) +

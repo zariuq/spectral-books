@@ -27,6 +27,7 @@ lemma poissonRandomMeasureLaw_mecke_finite {S : Type*} [MeasurableSpace S] [None
       rw [lintegral_smul_measure]; rfl
     _ = _ := by rw [finiteIntensityMarks_smul κ]
 
+set_option maxHeartbeats 2000000 in
 lemma poissonRandomMeasureLaw_mecke_restrict {S : Type*} [MeasurableSpace S] [Nonempty S]
     (κ : Measure S) [SFinite κ] {E : Set S} (hE : MeasurableSet E) (hκ : κ E < ⊤)
     {H : Measure S × S → ℝ≥0∞} (hH : Measurable H) :

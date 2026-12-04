@@ -1,0 +1,18 @@
+Files changed from the source revision, for Lean v4.36.0 and Mathlib v4.36.0:
+
+OAI/LinearAlgebra/SpectralBooks/NatSpectralExponent.lean: spectral_natCast_eq_rpow: proof restated through the coercion to ℝ and Real.rpow_logb (coercion form changed).
+OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean: removed a `change` to `= False`; a.e. set equality now unfolds to an iff.
+OAI/Probability/Perceptron/Pressure/TerminalVariational.lean: Filter.EventuallyEq.refl (ae μ) B -> by rfl (a.e. set equality is now EventuallyEqSet).
+OAI/LinearAlgebra/MatrixMultiplication/Tensor/ComplexTensor.lean: closure_minimal given an explicit subset (set inclusion no longer unfolds to the predicate implication).
+OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean: gaussianCovariance_integral_continuous and gaussianCovarianceKernel state their compositions through Continuous.congr with a pointwise rfl (the bare composition did not finish unifying); gaussianCovariance_integral_tendsto beta-reduces the composition with simpa only [Function.comp_def].
+OAI/Probability/Perceptron/Variational/StableLogIntensity.lean: stablePoisson_total_positive passes the intensity and the function explicitly.
+OAI/Probability/Perceptron/Variational/StableLogIntensity.lean: maxHeartbeats 1000000 on standardGaussian_density_deriv (slower simp under the newer Mathlib).
+OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean: maxHeartbeats 2000000 on poissonRandomMeasureLaw_mecke_restrict (slower elaboration under the newer Mathlib).
+OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean: maxHeartbeats 2000000 on sphere_gibbs_tangent_identity (slower elaboration under the newer Mathlib).
+OAI/Probability/Perceptron/Variational/HeatLogBCF.lean: Jet3.exp uses simp [expBCF, smul_eq_mul] before ring; heatLogPos has2/has3 use simp only with the FunLike.coe_* lemmas (the BoundedContinuousFunction.coe_* names are deprecated) and unfold J and invBCF.
+OAI/Probability/Perceptron/Variational/HeatTilt.lean: Pi.smul_apply added after BoundedContinuousFunction.coe_smul in simp lists (4).
+OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean: Pi.smul_apply added after BoundedContinuousFunction.coe_smul in simp lists (1).
+OAI/Probability/Perceptron/Variational/BoundedC1.lean: Pi.smul_apply added after BoundedContinuousFunction.coe_smul in simp lists (2).
+OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean: hmul unfolds the products with FunLike.coe_mul and FunLike.coe_smul before ring.
+OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean: finiteCascadeLogRecursion_add_product unfolds finiteCascadeLogRecursion and fractionalLogMoment on the right side and gives f and g explicitly (the bare exact did not finish unifying).
+OAI/Probability/Perceptron/Variational/PiMarkLaw.lean: fractional_log_moment_sum_pi states the integrability target over Measure.pi with change and passes 𝕜, f and μ to Integrable.fintype_prod explicitly.
