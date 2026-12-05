@@ -12,4 +12,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "OAI"
-roots = ["OAI.LinearAlgebra.SpectralBooks.SpectralFlatLaw"]
+roots = ["OAI.LinearAlgebra.SpectralBooks.BinaryJointConvexity"]
+# every module of the selection, so that the root's imports build in place
+globs = ["OAI.+"]

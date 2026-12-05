@@ -5,9 +5,11 @@ OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors" (24 November 
 
   source:    https://github.com/openai/math, directory lean/OAI
   revision:  3344da599 (2026-11-24)
-  selection: the import closure of OAI.LinearAlgebra.SpectralBooks.SpectralFlatLaw
-             (the flat diagonal law: on a convex Euclidean chart, the price of a shared bit
-             is the normalized mean width), 179 files
+  selection: the import closure of OAI.LinearAlgebra.SpectralBooks.BinaryJointConvexity
+             (over every field, the price of a shared bit is jointly convex along the geodesics
+             of a CAT(0) space), 234 files. It contains the flat diagonal law,
+             OAI.LinearAlgebra.SpectralBooks.SpectralFlatLaw (on a convex Euclidean chart, the
+             price of a shared bit is the normalized mean width).
 
 The files are licensed under the Apache License, Version 2.0 (see LICENSE), as in the source.
 They are adapted to Lean v4.36.0 and Mathlib v4.36.0; the files changed for that purpose are
